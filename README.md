@@ -1,72 +1,20 @@
 # Pydoku
 
-A CLI-based Sudoku game written in Python.  
+Sudoku in the terminal, written in Python.
 
-## Project Description
+Pick Easy, Medium or Hard. We make a full 9×9 solution, remove some numbers (more for harder levels) and show the grid with `tabulate`.
 
-Pydoku is a command-line Sudoku game where the player chooses a difficulty level and solves the puzzle directly in the terminal.  
-The project focuses on clean output formatting, simple puzzle logic, and an easy way for the player to enter moves.
+Enter a row, column and value to make a move. Enter 0 as the value to clear a cell. You can't change the starting numbers.
 
-## How the Game Works
+You get up to 5 hints. A hint first fixes a wrong entry if there is one, otherwise it fills the empty cell nearest the top left. If you quit, you see the solution.
 
-### Choosing a Difficulty
-When the program starts, it asks the player to select a difficulty level:
+## Run it
 
-- Easy  
-- Medium  
-- Hard  
+```bash
+pip install tabulate
+python Pydoku.py     # from the folder that has the file
+```
 
-The difficulty level determines how many numbers are removed from the complete Sudoku grid.
+## What we learned
 
-### Making Moves
-After the grid is displayed, the player enters:
-
-- Row  
-- Column  
-- Value
-
-The board updates after each valid move.
-
-### Deleting a cell
-
-- Player can enter row, column and 0
-- The cell gets reset to empty
-- Player cannot remove the default cells
-
-### Hint system
-
-- Player can use atmost 5 hints
-- It fills the nearest empty cell to top left
-- Before that if it finds a wrongly filled cell then it gets corrected
-- If the user quits then solution is displayed and program stops running
-
-## How We Generate the Sudoku Grid
-
-### Step 1: Create a Full Solution
-A complete 9×9 Sudoku solution is generated.
-
-### Step 2: Remove Numbers Based on Difficulty
-- Easy: fewer cells removed  
-- Medium: a moderate number removed  
-- Hard: many cells removed  
-
-These visible numbers form the puzzle given to the player.
-
-### Step 3: Display With Tabulate
-The tabulate module is used to show the grid with neat lines and spacing. 
-
-## What We Learned
-While working on this project, we learned:
-
-- How to work with nested lists
-- Backtracking algorithm
-- How to generate and modify a Sudoku grid
-- How to use tabulate for table formatting
-- How to handle and validate user input
-- How to structure functions and loops
-
-## How to Run the Game
-
-- Install tabulate: pip install tabulate
-- Run the file in your terminal: python Pydoku.py
-- Make sure you are running the file in the directory in which is present
+Nested lists, backtracking, generating a Sudoku grid, `tabulate`, checking user input and splitting code into functions.
